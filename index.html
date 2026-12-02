@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Be Uncommon — Electronic Music &amp; Drum &amp; Bass</title>
+  <meta name="description" content="My name is Leonid. I make electronic music as Be Uncommon. Drum &amp; bass, bass music, and experiments with sound." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Be Uncommon — Electronic Music Producer" />
+  <meta property="og:description" content="My name is Leonid. I make electronic music as Be Uncommon. Drum &amp; bass, bass music, and experiments with sound." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/banner.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Be Uncommon — Electronic Music Producer" />
+  <meta name="twitter:description" content="Drum &amp; bass, bass music, and experiments with sound." />
+  <meta name="twitter:image" content="assets/banner.jpg" />
+
+  <meta name="theme-color" content="#EFE5D4" />
+
+  <style>
+    :root {
+      --paper: #EFE5D4;
+      --paper-deep: #E5D8C1;
+      --ink: #121212;
+      --ink-soft: #433E37;
+      --hairline: rgba(18, 18, 18, 0.16);
+      --panel: #161616;
+      --panel-ink: #F5EFE4;
+      --panel-muted: #BEB4A3;
+      --accent: #C79A5B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+
+    /* Subtle organic paper grain matching the approved YouTube banner */
+    body {
+      background-image:
+        radial-gradient(rgba(18, 18, 18, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, #F2E9D9 0%, #ECE1CD 100%);
+      background-size: 24px 24px, 100% 100%;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .topbar .handle {
+      color: var(--ink);
+    }
+
+    /* Banner visual */
+    .banner-frame {
+      margin-top: 24px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-deep);
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: 280px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Hero section */
+    .hero {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .avatar-box {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--paper-deep);
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+
+    .hero-copy .role {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 17px;
+      max-width: 56ch;
+      color: var(--ink);
+    }
+
+    /* Links grid */
+    .section-label {
+      margin: 32px 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.34);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .link-card .platform {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .link-card .title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .link-card .meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Dark A&R / Press panel */
+    .ar-panel {
+      margin-top: 28px;
+      background: var(--panel);
+      color: var(--panel-ink);
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .ar-panel .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .ar-panel h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .ar-panel p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--panel-muted);
+      max-width: 60ch;
+    }
+
+    .ar-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-copy {
+      background: transparent;
+      color: var(--panel-muted);
+      border: 1px solid rgba(245, 239, 228, 0.25);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--panel-ink);
+      color: var(--panel-ink);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 20px;
+      }
+      .avatar-box {
+        width: 120px;
+        height: 120px;
+      }
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+      .ar-panel {
+        grid-template-columns: 1fr;
+        padding: 22px 20px;
+      }
+      .ar-actions {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <span>Electronic Music Producer</span>
+      <span class="handle">@beuncommonlife</span>
+    </header>
+
+    <div class="banner-frame">
+      <img src="assets/banner.jpg" alt="Be Uncommon typography banner" />
+    </div>
+
+    <section class="hero" aria-label="Artist introduction">
+      <div class="avatar-box">
+        <img src="assets/avatar.png" alt="Leonid Iskhakov — Be Uncommon" />
+      </div>
+      <div class="hero-copy">
+        <h1>Be Uncommon</h1>
+        <p class="role">Leonid Iskhakov &middot; Drum &amp; Bass / Bass Music</p>
+        <p>
+          My name is Leonid. I make electronic music as Be Uncommon.
+          Drum &amp; bass, bass music, and experiments with sound.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Official Channels</div>
+    <section class="links-grid" aria-label="Official links">
+      <a class="link-card" href="https://www.youtube.com/@beuncommonlife" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="platform">YouTube</div>
+          <div class="title"><span>@beuncommonlife</span><span aria-hidden="true">&rarr;</span></div>
+        </div>
+        <div class="meta">Mixes, live clips &amp; new music</div>
+      </a>
+
+      <a class="link-card" href="https://www.instagram.com/beuncommonlife/" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="platform">Instagram</div>
+          <div class="title"><span>@beuncommonlife</span><span aria-hidden="true">&rarr;</span></div>
+        </div>
+        <div class="meta">Music, studio sessions &amp; life</div>
+      </a>
+
+      <a class="link-card" href="mailto:beuncommonlife@gmail.com">
+        <div>
+          <div class="platform">Direct Contact</div>
+          <div class="title"><span>Email</span><span aria-hidden="true">&rarr;</span></div>
+        </div>
+        <div class="meta">beuncommonlife@gmail.com</div>
+      </a>
+
+      <!-- SoundCloud / Spotify links when Be Uncommon artist profiles launch
+      <a class="link-card" href="https://soundcloud.com/..." target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="platform">SoundCloud</div>
+          <div class="title"><span>Be Uncommon</span><span aria-hidden="true">&rarr;</span></div>
+        </div>
+        <div class="meta">Bootlegs, mixes &amp; private promos</div>
+      </a>
+      <a class="link-card" href="https://open.spotify.com/artist/..." target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="platform">Spotify</div>
+          <div class="title"><span>Be Uncommon</span><span aria-hidden="true">&rarr;</span></div>
+        </div>
+        <div class="meta">Official streaming catalog</div>
+      </a>
+      -->
+    </section>
+
+    <section class="ar-panel" aria-label="Contact Information">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Promos, Labels &amp; Collabs</h2>
+        <p>
+          For labels, DJs, promos, and collaborations — write directly.
+        </p>
+      </div>
+      <div class="ar-actions">
+        <a class="btn-primary" href="mailto:beuncommonlife@gmail.com?subject=Be%20Uncommon%20%E2%80%94%20Inquiry">Send Email</a>
+        <button class="btn-copy" type="button" id="copyEmailBtn" data-email="beuncommonlife@gmail.com">Copy beuncommonlife@gmail.com</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Be Uncommon</span>
+      <span>Contact: <a href="mailto:beuncommonlife@gmail.com">beuncommonlife@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copyEmailBtn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            btn.textContent = "Copied: " + email;
+            setTimeout(function () {
+              btn.textContent = "Copy " + email;
+            }, 2200);
+          });
+        } else {
+          window.location.href = "mailto:" + email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
